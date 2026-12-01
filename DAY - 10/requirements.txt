@@ -1,0 +1,7 @@
+tensorflow>=2.12
+tensorflow-text>=2.12      # must match your TensorFlow version; a pure-Python fallback is used if missing
+tensorflow-datasets>=4.9   # downloads IMDB (not needed with --csv)
+numpy>=1.23
+scikit-learn>=1.0
+matplotlib>=3.5
+pytest>=7.0
