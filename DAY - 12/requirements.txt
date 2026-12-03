@@ -1,0 +1,5 @@
+spacy>=3.5
+pytest>=7.0
+
+# The model itself is installed separately (it is not on PyPI):
+#   python -m spacy download en_core_web_sm
