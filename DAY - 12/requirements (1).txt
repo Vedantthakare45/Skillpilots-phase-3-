@@ -1,0 +1,6 @@
+tensorflow>=2.12
+yfinance>=0.2.40        # Yahoo Finance downloader (not needed with --csv or --demo)
+pandas>=1.5
+numpy>=1.23
+matplotlib>=3.5
+pytest>=7.0
