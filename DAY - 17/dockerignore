@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.git
+.gitignore
+.venv/
+venv/
+.env
+model_registry/
+*.pkl
+README.md
+Dockerfile
+.dockerignore
+logs/
