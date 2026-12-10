@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Model registry output (generated models)
+model_registry/
+*.pkl
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+logs/
+reports/

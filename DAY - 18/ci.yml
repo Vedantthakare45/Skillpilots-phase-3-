@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-report.txt pytest
+
+      - name: Run unit tests
+        run: python -m pytest -v
+
+      - name: Train model and check artifacts are created
+        run: |
+          set -euo pipefail
+          python train_model.py
+          pkl_count=$(find model_registry -name '*.pkl' | wc -l)
+          json_count=$(find model_registry -name '*.json' | wc -l)
+          echo "Found $pkl_count .pkl and $json_count .json files"
+          if [ "$pkl_count" -lt 1 ] || [ "$json_count" -lt 1 ]; then
+            echo "::error::Model artifacts were not created"
+            exit 1
+          fi
+
+      - name: Check the saved model loads (serialization round trip)
+        run: |
+          python -c "
+          from model_registry import load_model
+          model, meta = load_model('diabetes-regressor')
+          pred = model.predict([[0.038,0.050,0.061,0.022,-0.044,-0.034,-0.043,-0.002,0.019,-0.017]])
+          assert len(pred) == 1, 'unexpected prediction output'
+          print('OK', meta['model_file'], pred[0])
+          "
+
+      - name: Upload model artifacts
+        if: matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: model-registry
+          path: model_registry/
+          if-no-files-found: error

@@ -1,0 +1,4 @@
+# Extra packages for shap_report.py (not needed to serve the API)
+-r requirements.txt
+shap>=0.45
+matplotlib>=3.8
