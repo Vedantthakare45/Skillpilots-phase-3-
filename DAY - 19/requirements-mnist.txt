@@ -1,0 +1,4 @@
+# Extra packages for mnist_train.py (large download; not needed for the API)
+tensorflow>=2.15
+h5py>=3.10
+numpy>=1.26
